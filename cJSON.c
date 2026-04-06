@@ -562,6 +562,11 @@ static cJSON_bool print_number(const cJSON * const item, printbuffer * const out
     {
         length = sprintf((char*)number_buffer, "null");
     }
+    else if (d == (double)(int)d && d >= -2147483648.0 && d <= 2147483647.0)
+    {
+        /* Integer value — use %d to avoid %g which ROM sprintf doesn't support */
+        length = sprintf((char*)number_buffer, "%d", (int)d);
+    }
     else
     {
         /* Try 15 decimal places of precision to avoid nonsignificant nonzero digits */
